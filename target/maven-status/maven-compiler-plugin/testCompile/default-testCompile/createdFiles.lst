@@ -1,0 +1,4 @@
+com/demo/pricing/validation/QuoteValidatorTest.class
+com/demo/pricing/service/PricingServiceTest.class
+com/demo/pricing/architecture/ArchitectureRulesTest.class
+com/demo/pricing/controller/QuoteControllerTest.class
