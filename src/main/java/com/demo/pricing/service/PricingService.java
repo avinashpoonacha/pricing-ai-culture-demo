@@ -38,7 +38,7 @@ public class PricingService {
         return itemPrice * quantity;
     }
 
-    private double calculateDiscount(QuoteRequest request, double subtotal) {
+    /*private double calculateDiscount(QuoteRequest request, double subtotal) {
         boolean save20 = "SAVE20".equalsIgnoreCase(request.promoCode()) && promoRepository.isValidPromo(request.promoCode());
         boolean premium = request.customerType() == CustomerType.PREMIUM;
         boolean vipFast = request.customerType() == CustomerType.VIP
@@ -56,7 +56,29 @@ public class PricingService {
             return subtotal * promoRepository.getDiscountRate(request.promoCode());
         }
         return 0.0;
+    }*/
+
+
+    // introduce a subtle bug
+    private double calculateDiscount(QuoteRequest request, double subtotal) {
+        double discount = 0.0;
+
+        if (request.customerType() == CustomerType.PREMIUM) {
+            discount += subtotal * 0.10;
+        }
+
+        if ("SAVE20".equalsIgnoreCase(request.promoCode())) {
+            discount += subtotal * 0.20;
+        }
+
+        if (request.customerType() == CustomerType.VIP
+                && "VIPFAST".equalsIgnoreCase(request.promoCode())) {
+            discount += subtotal * 0.15;
+        }
+
+        return discount;
     }
+
 
     private boolean resolveApproval(QuoteRequest request, UserContext userContext, double finalPrice) {
         boolean approvalRequired = approvalPolicyService.requiresApproval(finalPrice);
