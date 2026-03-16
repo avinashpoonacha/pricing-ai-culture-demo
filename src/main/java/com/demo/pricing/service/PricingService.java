@@ -38,6 +38,13 @@ public class PricingService {
         return itemPrice * quantity;
     }
 
+    /**
+     * Pricing invariants:
+     * - PREMIUM and SAVE20 are mutually exclusive discount paths.
+     * - VIPFAST applies only for VIP customers.
+     * - forceApproval may only be used by PRICING_ADMIN users.
+     */
+
     private double calculateDiscount(QuoteRequest request, double subtotal) {
         boolean save20 = "SAVE20".equalsIgnoreCase(request.promoCode()) && promoRepository.isValidPromo(request.promoCode());
         boolean premium = request.customerType() == CustomerType.PREMIUM;
